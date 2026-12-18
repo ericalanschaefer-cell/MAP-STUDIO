@@ -1,0 +1,16 @@
+name: Opinion or idea
+description: What you liked, what got in the way, what is missing
+labels: [feedback]
+body:
+  - type: textarea
+    id: tried
+    attributes: { label: "What did you try to make?" }
+  - type: textarea
+    id: good
+    attributes: { label: "What worked well?" }
+  - type: textarea
+    id: bad
+    attributes: { label: "What was confusing, slow or missing?" }
+    validations: { required: true }
+  - type: markdown
+    attributes: { value: "Pictures help: drag a screenshot or an exported map into any box. Everything here is public, so leave out places you would rather keep private." }

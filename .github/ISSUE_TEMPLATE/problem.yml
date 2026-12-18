@@ -1,0 +1,14 @@
+name: Something went wrong
+description: The app did not open, stopped, or drew something wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: "What happened?", description: "What did you do, and what did you expect? A screenshot helps. Everything here is public." }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Town and scale, placeholder: "Lyon, 1:8000" }
+  - type: input
+    id: mac
+    attributes: { label: Mac and macOS version, placeholder: "MacBook Air M2, macOS 15.3" }
