@@ -1,0 +1,122 @@
+[
+ {
+  "name": "Vintage engraving"
+ },
+ {
+  "name": "Copperplate black",
+  "colors": {
+   "#3b2b1c": "#111111",
+   "#6b5538": "#4a4a4a",
+   "#55703f": "#222222",
+   "#7a8f5a": "#555555",
+   "#3f6585": "#222222",
+   "#a8323a": "#111111",
+   "#4e3b27": "#111111",
+   "#cdd6a6": "#eeeeee",
+   "#dbe6ee": "#f2f2f2",
+   "#efe6d2": "#f4f4f4",
+   "#efcdc6": "#dddddd"
+  },
+  "set": {
+   "layers.green_wash.on": false,
+   "layers.public_wash.on": false,
+   "districts.on": false,
+   "layers.public.pattern": "crosshatch",
+   "layers.public.spacing": 0.6
+  }
+ },
+ {
+  "name": "Blueprint",
+  "colors": {
+   "#3b2b1c": "#ffffff",
+   "#a8323a": "#ffffff",
+   "#4e3b27": "#ffffff",
+   "#6b5538": "#b9d3ea",
+   "#55703f": "#cfe6dc",
+   "#7a8f5a": "#a9cdc0",
+   "#3f6585": "#9cc8ee",
+   "#cdd6a6": "#235a86",
+   "#dbe6ee": "#153f66",
+   "#efe6d2": "#24608f",
+   "#efcdc6": "#3a78a8",
+   "#ffffff": "#1b4b76"
+  },
+  "set": {
+   "districts.on": false,
+   "layers.great.pattern": "crosshatch",
+   "layers.great.spacing": 0.4,
+   "layers.block_shadow.on": false,
+   "layers.water_wash.on": true,
+   "names.*.font": {
+    "family": "Architects Daughter"
+   },
+   "ornamentFont": {
+    "family": "Architects Daughter"
+   },
+   "ornamentItalic": {
+    "family": "Architects Daughter"
+   },
+   "title.lines.*.font": {
+    "family": "Architects Daughter"
+   },
+   "tremble": 0
+  }
+ },
+ {
+  "name": "Modern flat",
+  "colors": {
+   "#3b2b1c": "#26323a",
+   "#6b5538": "#8a969c",
+   "#55703f": "#3d8b5f",
+   "#7a8f5a": "#76b08c",
+   "#3f6585": "#2f7fa6",
+   "#a8323a": "#d4583b",
+   "#4e3b27": "#46545c",
+   "#cdd6a6": "#cfe6d3",
+   "#dbe6ee": "#bfe0ec",
+   "#efe6d2": "#e3e6e8",
+   "#efcdc6": "#f4b9a3"
+  },
+  "set": {
+   "districts.on": false,
+   "tremble": 0,
+   "layers.water_wash.on": true,
+   "layers.water.on": false,
+   "layers.bank_inner.on": false,
+   "layers.block_wash.on": true,
+   "layers.blocks_low.on": false,
+   "layers.blocks_mid.on": false,
+   "layers.blocks_tall.on": false,
+   "layers.public.on": false,
+   "layers.courtyards.on": false,
+   "layers.block_inner.on": false,
+   "layers.block_shadow.on": false,
+   "layers.church_cross.on": false,
+   "layers.hachures.on": false,
+   "layers.grid.on": false,
+   "layers.lawns.on": false,
+   "layers.parks.pattern": "dots",
+   "layers.parks.spacing": 1.2,
+   "layers.woods.pattern": "dots",
+   "layers.woods.spacing": 0.9,
+   "layers.lawn_trees.on": false,
+   "layers.streets.width": 0.12,
+   "layers.block_edge.width": 0.1,
+   "names.*.font": {
+    "family": "Jost"
+   },
+   "ornamentFont": {
+    "family": "Jost"
+   },
+   "ornamentItalic": {
+    "family": "Jost"
+   },
+   "title.lines.*.font": {
+    "family": "Jost"
+   },
+   "title.framePattern": "none",
+   "title.sprigs": false,
+   "border.pattern": "none"
+  }
+ }
+]

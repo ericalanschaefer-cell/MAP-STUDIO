@@ -1,0 +1,449 @@
+{
+ "name": "Vintage engraving",
+ "place": {
+  "label": "Paris",
+  "lat": 48.8575,
+  "lng": 2.343
+ },
+ "sheet": {
+  "width": 600,
+  "height": 470,
+  "scale": 9000
+ },
+ "paper": "#ffffff",
+ "ink": "#3b2b1c",
+ "inkSoft": "#6b5538",
+ "tremble": 1,
+ "detail": "auto",
+ "nameClear": 0.45,
+ "heights": {
+  "low": 8,
+  "tall": 20,
+  "great": 30
+ },
+ "layers": {
+  "hachures": {
+   "on": true,
+   "color": "#6b5538",
+   "width": 0.09,
+   "line": "solid",
+   "gap": 0.5
+  },
+  "green_wash": {
+   "on": true,
+   "color": "#cdd6a6"
+  },
+  "parks": {
+   "on": true,
+   "pattern": "doodle-trees",
+   "spacing": 3.4,
+   "angle": 0,
+   "density": 0.85,
+   "color": "#55703f",
+   "width": 0.16
+  },
+  "lawns": {
+   "on": true,
+   "pattern": "grass",
+   "spacing": 2.4,
+   "angle": 0,
+   "density": 0.85,
+   "color": "#7a8f5a",
+   "width": 0.12
+  },
+  "lawn_trees": {
+   "on": true,
+   "pattern": "doodle-trees",
+   "spacing": 3.4,
+   "angle": 0,
+   "density": 0.45,
+   "color": "#55703f",
+   "width": 0.16
+  },
+  "woods": {
+   "on": true,
+   "pattern": "doodle-trees",
+   "spacing": 3,
+   "angle": 0,
+   "density": 1,
+   "color": "#55703f",
+   "width": 0.16
+  },
+  "cemeteries": {
+   "on": true,
+   "pattern": "cemetery",
+   "spacing": 2,
+   "angle": 0,
+   "density": 0.85,
+   "color": "#55703f",
+   "width": 0.12
+  },
+  "pitches": {
+   "on": true,
+   "pattern": "dots",
+   "spacing": 0.8,
+   "angle": 0,
+   "density": 0.85,
+   "color": "#7a8f5a",
+   "width": 0.12
+  },
+  "green_edge": {
+   "on": true,
+   "color": "#55703f",
+   "width": 0.12,
+   "line": "dotted",
+   "gap": 0.45
+  },
+  "water_wash": {
+   "on": false,
+   "color": "#dbe6ee"
+  },
+  "water": {
+   "on": true,
+   "pattern": "shore-lines",
+   "spacing": 0.45,
+   "angle": 0,
+   "density": 0.85,
+   "color": "#3f6585",
+   "width": 0.1
+  },
+  "bank": {
+   "on": true,
+   "color": "#3f6585",
+   "width": 0.24,
+   "line": "solid",
+   "gap": 0.5
+  },
+  "bank_inner": {
+   "on": true,
+   "color": "#3f6585",
+   "width": 0.1,
+   "line": "solid",
+   "gap": 0.5
+  },
+  "streets": {
+   "on": true,
+   "color": "#3b2b1c",
+   "width": 0.24,
+   "line": "solid",
+   "gap": 0.5
+  },
+  "lanes": {
+   "on": true,
+   "color": "#6b5538",
+   "width": 0.1,
+   "line": "dotted",
+   "gap": 0.4
+  },
+  "rails": {
+   "on": true,
+   "color": "#3b2b1c",
+   "width": 0.14,
+   "line": "dash",
+   "gap": 0.5
+  },
+  "avenue_trees": {
+   "on": true,
+   "color": "#55703f",
+   "width": 0.55,
+   "line": "dotted",
+   "gap": 1.6
+  },
+  "district_lines": {
+   "on": true,
+   "color": "#6b5538",
+   "width": 0.3,
+   "line": "dotted",
+   "gap": 0.7
+  },
+  "block_wash": {
+   "on": false,
+   "color": "#efe6d2"
+  },
+  "public_wash": {
+   "on": true,
+   "color": "#efcdc6"
+  },
+  "blocks_low": {
+   "on": true,
+   "pattern": "stipple",
+   "spacing": 0.55,
+   "angle": 0,
+   "density": 0.85,
+   "color": "#6b5538",
+   "width": 0.12
+  },
+  "blocks_mid": {
+   "on": true,
+   "pattern": "hatch",
+   "spacing": 0.81,
+   "angle": 45,
+   "density": 0.85,
+   "color": "#6b5538",
+   "width": 0.09
+  },
+  "blocks_tall": {
+   "on": true,
+   "pattern": "hatch",
+   "spacing": 0.52,
+   "angle": 45,
+   "density": 0.85,
+   "color": "#6b5538",
+   "width": 0.09
+  },
+  "public": {
+   "on": true,
+   "pattern": "hatch",
+   "spacing": 0.55,
+   "angle": -45,
+   "density": 0.85,
+   "color": "#a8323a",
+   "width": 0.1
+  },
+  "great": {
+   "on": true,
+   "pattern": "solid",
+   "spacing": 0.5,
+   "angle": 0,
+   "density": 0.85,
+   "color": "#4e3b27",
+   "width": 0.12
+  },
+  "courtyards": {
+   "on": true,
+   "pattern": "dots",
+   "spacing": 1.1,
+   "angle": 0,
+   "density": 0.85,
+   "color": "#6b5538",
+   "width": 0.12
+  },
+  "block_shadow": {
+   "on": true,
+   "color": "#4e3b27",
+   "size": 0.22
+  },
+  "block_inner": {
+   "on": true,
+   "color": "#6b5538",
+   "width": 0.07,
+   "line": "solid",
+   "gap": 0.5
+  },
+  "block_edge": {
+   "on": true,
+   "color": "#3b2b1c",
+   "width": 0.15,
+   "line": "solid",
+   "gap": 0.5
+  },
+  "public_edge": {
+   "on": true,
+   "color": "#a8323a",
+   "width": 0.18,
+   "line": "solid",
+   "gap": 0.5
+  },
+  "church_cross": {
+   "on": true,
+   "color": "#3b2b1c",
+   "size": 1
+  },
+  "grid": {
+   "on": true,
+   "color": "#6b5538",
+   "width": 0.06,
+   "line": "solid",
+   "gap": 0.5
+  }
+ },
+ "districts": {
+  "on": true,
+  "width": 4.5,
+  "colors": [
+   "#f1d3c9",
+   "#efe1b0",
+   "#d3e1cf",
+   "#d6dfeb"
+  ]
+ },
+ "names": {
+  "street": {
+   "on": true,
+   "font": {
+    "family": "IM Fell English",
+    "italic": true
+   },
+   "size": 1.9,
+   "upper": false,
+   "color": "#3b2b1c"
+  },
+  "avenue": {
+   "on": true,
+   "font": {
+    "family": "IM Fell English SC"
+   },
+   "size": 2.1,
+   "upper": true,
+   "color": "#3b2b1c"
+  },
+  "quarter": {
+   "on": true,
+   "font": {
+    "family": "IM Fell English SC"
+   },
+   "size": 3.4,
+   "upper": true,
+   "color": "#3b2b1c"
+  },
+  "park": {
+   "on": true,
+   "font": {
+    "family": "IM Fell English",
+    "italic": true
+   },
+   "size": 2.6,
+   "upper": false,
+   "color": "#3b2b1c"
+  },
+  "poi": {
+   "on": true,
+   "font": {
+    "family": "IM Fell English",
+    "italic": true
+   },
+   "size": 1.5,
+   "upper": false,
+   "color": "#3b2b1c"
+  },
+  "river": {
+   "on": true,
+   "font": {
+    "family": "IM Fell English SC"
+   },
+   "size": 7,
+   "upper": true,
+   "color": "#3f6585"
+  }
+ },
+ "title": {
+  "on": true,
+  "x": 0.84,
+  "y": 0.183,
+  "scale": 1,
+  "width": 132,
+  "height": 112,
+  "background": "#ffffff",
+  "frame": true,
+  "framePattern": "hatch",
+  "frameSpacing": 0.5,
+  "sprigs": true,
+  "lines": [
+   {
+    "text": "Road",
+    "size": 7,
+    "gap": 11.0,
+    "font": {
+     "family": "IM Fell English SC"
+    },
+    "color": "#3b2b1c",
+    "rule": 0
+   },
+   {
+    "text": "Map",
+    "size": 12,
+    "gap": 4.5,
+    "font": {
+     "family": "IM Fell English SC"
+    },
+    "color": "#3b2b1c",
+    "rule": 0
+   },
+   {
+    "text": "the city of",
+    "size": 6,
+    "gap": 6.5,
+    "font": {
+     "family": "IM Fell English",
+     "italic": true
+    },
+    "color": "#3b2b1c",
+    "rule": 56
+   },
+   {
+    "text": "Paris",
+    "size": 18,
+    "gap": 10.0,
+    "font": {
+     "family": "IM Fell English SC"
+    },
+    "color": "#3b2b1c",
+    "rule": 40,
+    "auto": true
+   },
+   {
+    "text": "based on OpenStreetMap",
+    "size": 4,
+    "gap": 5.0,
+    "font": {
+     "family": "IM Fell English",
+     "italic": true
+    },
+    "color": "#3b2b1c",
+    "rule": 0
+   },
+   {
+    "text": "printed in 2026",
+    "size": 5,
+    "gap": 7.5,
+    "font": {
+     "family": "IM Fell English",
+     "italic": true
+    },
+    "color": "#3b2b1c",
+    "rule": 30
+   }
+  ]
+ },
+ "rose": {
+  "on": true,
+  "x": 0.103,
+  "y": 0.8655,
+  "scale": 0.7,
+  "north": "fleur",
+  "east": "E",
+  "south": "S",
+  "west": "O",
+  "motto": "Rose des Vents"
+ },
+ "scalebar": {
+  "on": true,
+  "x": 0.8933,
+  "y": 0.916,
+  "scale": 0.5,
+  "title": "ECHELLE",
+  "unit1": "toises",
+  "label1": "Toises",
+  "label2": "Mètres"
+ },
+ "border": {
+  "on": true,
+  "margin": 10,
+  "cols": 12,
+  "rows": 10,
+  "pattern": "hatch",
+  "spacing": 0.8
+ },
+ "ornamentFont": {
+  "family": "IM Fell English"
+ },
+ "ornamentItalic": {
+  "family": "IM Fell English",
+  "italic": true
+ },
+ "output": {
+  "plotter": false,
+  "exactPublic": true,
+  "handHatch": true
+ }
+}
