@@ -1,6 +1,6 @@
 # Map Studio
 
-A Mac app for drawing vintage-style city maps, in the manner of the engraved plans of the 1780s. Pick any town, choose the fonts, colours, hatching and line widths, and export a PDF or SVG to print.
+A Mac app for drawing customized maps easily. Pick any town, choose the fonts, colours, hatching and line widths, and export a PDF or SVG to print or plot.
 
 ![Map Studio showing a map of Uzès](docs/screenshot.png)
 
