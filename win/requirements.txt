@@ -1,0 +1,6 @@
+drawland==0.6.1
+pywebview==6.2.1
+pypdfium2==5.15.2
+pillow==11.3.0
+truststore==0.10.4
+pyinstaller==6.22.3
