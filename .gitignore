@@ -6,3 +6,5 @@ exports/
 cache/
 *.app
 *.zip
+dist/
+results/

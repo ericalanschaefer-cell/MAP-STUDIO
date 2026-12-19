@@ -3,7 +3,7 @@
 
 Run `python3 server.py`; it opens http://127.0.0.1:8737 in the browser.
 """
-import json, os, re, shutil, signal, subprocess, sys, tempfile, threading, time, unicodedata
+import json, os, re, shutil, subprocess, sys, tempfile, threading, time, unicodedata
 import urllib.parse, urllib.request, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -11,10 +11,12 @@ from pathlib import Path
 import landmarks
 import streetnames
 import svgpdf
+import system
 from build import build
+from system import stop
 
 HERE = Path(__file__).resolve().parent
-# The Mac app keeps what you make outside itself; run from a folder, everything stays in that folder.
+# The app keeps what you make outside itself; run from a folder, everything stays in that folder.
 DATA = Path(os.environ.get("MAP_STUDIO_DATA") or HERE)
 PRESETS, SESSION = DATA / "presets", DATA / "session.json"
 EXPORTS = Path(os.environ.get("MAP_STUDIO_EXPORTS") or DATA / "exports")
@@ -25,7 +27,9 @@ ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 
 
 def drawland():
-    """The command that runs the renderer: the copy inside the Mac app, else the installed one."""
+    """The command that runs the renderer: the copy inside the app, else the installed one."""
+    if getattr(sys, "frozen", False):
+        return [sys.executable, "--drawland"]
     if (HERE / "lib" / "drawland").is_dir():
         return [sys.executable, "-m", "drawland"]
     found = shutil.which("drawland")
@@ -59,14 +63,6 @@ def read_presets():
     return sorted(out, key=lambda d: d["name"].lower())
 
 
-def stop(proc):
-    if proc and proc.poll() is None:
-        try:
-            os.killpg(proc.pid, signal.SIGTERM)
-        except ProcessLookupError:
-            pass
-
-
 def why(log):
     """The part of drawland's output that says what went wrong."""
     rows = [l.strip() for l in ANSI.sub("", log).splitlines() if l.strip()]
@@ -95,7 +91,7 @@ class Previews:
             js.write_text(build(req["cfg"], view, req.get("only"), req.get("detail"), "landmarks.geojson" if known else None, streetnames.avenues(req["cfg"]) if view in ("map", "sheet") else None), "utf-8")
             with cls.lock:
                 stop(cls.running.get(view))
-                p = subprocess.Popen(tool + [str(js), "-o", str(svg), "--slices", "whole", "--decimals", "3"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
+                p = system.start(tool + [str(js), "-o", str(svg), "--slices", "whole", "--decimals", "3"])
                 cls.running[view] = p
             try:
                 out = p.communicate(timeout=3600 if view == "sheet" else 240)[0].decode("utf-8", "replace")
@@ -123,8 +119,8 @@ class Previews:
             if stopped():
                 return 409, "Stopped"
             raise
-        r = subprocess.run(["sips", "-s", "format", "png", str(pdf), "--out", str(png)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-        return (409, "Stopped") if stopped() else (200, png.read_bytes()) if png.exists() else (500, r.stdout.decode("utf-8", "replace")[-300:])
+        wrong = system.picture(pdf, png)
+        return (409, "Stopped") if stopped() else (500, wrong) if wrong else (200, png.read_bytes())
 
     @classmethod
     def halt(cls):
@@ -192,7 +188,7 @@ class Export:
 
     @classmethod
     def call(cls, job, cmd):
-        p = subprocess.Popen(["nice", "-n", "5"] + cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
+        p = system.start(cmd, gentle=True)
         job["proc"] = p
         if job["cancel"]:
             stop(p)
@@ -312,7 +308,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, Export.status())
             if self.path == "/api/reveal":
                 f = Export.job and Export.job.get("file")
-                subprocess.run(["open", "-R", str(EXPORTS / f)] if f else ["open", str(EXPORTS)])
+                EXPORTS.mkdir(parents=True, exist_ok=True)
+                system.reveal(EXPORTS, f or None)
                 return self.send(200, {})
             self.send(404, {"error": "Not found"})
         except (BrokenPipeError, ConnectionResetError):
@@ -326,18 +323,27 @@ def stop_all():
         stop(p)
 
 
-def serve_app():
-    """Inside the Mac app: any free port, told to the app, until the app closes our input."""
+def open_port():
+    """Serve on any free port, and say which."""
     global PORT
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     server.daemon_threads = True
     PORT = server.server_address[1]
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    print("PORT %d" % PORT, flush=True)
-    sys.stdin.read()
+    return PORT
+
+
+def shut():
     if Export.job:
         Export.job["cancel"] = True
     stop_all()
+
+
+def serve_app():
+    """Inside the Mac app: the port told to the app, until the app closes our input."""
+    print("PORT %d" % open_port(), flush=True)
+    sys.stdin.read()
+    shut()
     os._exit(0)
 
 

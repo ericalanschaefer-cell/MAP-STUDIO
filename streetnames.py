@@ -1,5 +1,5 @@
 """Which streets on the sheet are avenues or boulevards by name, read from the map's own vector tiles."""
-import concurrent.futures, gzip, json, math, os, re, urllib.request
+import concurrent.futures, gzip, json, math, os, re, threading, urllib.request
 import landmarks
 
 SOURCE = "https://tiles.openfreemap.org/planet"
@@ -88,10 +88,13 @@ def tile_names(z, x, y):
     if kept.exists():
         return json.loads(kept.read_text("utf-8"))
     found = sorted(names_in(get(_tiles.format(z=z, x=x, y=y))))
-    kept.parent.mkdir(parents=True, exist_ok=True)
-    tmp = kept.with_suffix(".%d.tmp" % os.getpid())
-    tmp.write_text(json.dumps(found, ensure_ascii=False), "utf-8")
-    os.replace(tmp, kept)
+    tmp = kept.with_suffix(".%d.tmp" % threading.get_ident())
+    try:
+        kept.parent.mkdir(parents=True, exist_ok=True)
+        tmp.write_text(json.dumps(found, ensure_ascii=False), "utf-8")
+        os.replace(tmp, kept)
+    except OSError:  # kept only to save time
+        pass
     return found
 
 

@@ -1,5 +1,6 @@
 "use strict"
 const $ = (s, r = document) => r.querySelector(s)
+const MAC = /Mac/.test(navigator.platform)
 const clone = (v) => JSON.parse(JSON.stringify(v))
 const el = (tag, props = {}, ...kids) => {
   const e = document.createElement(tag)
@@ -216,7 +217,7 @@ function say() {
   if (b.textContent !== label) b.textContent = label
   b.disabled = !working && !old && !bad
   b.classList.toggle("main", old || !!bad)
-  b.title = b.textContent === "Stop" ? "Stop drawing" : b.disabled ? "The drawing matches the settings" : "Draw the map with these settings (⌘↩)"
+  b.title = b.textContent === "Stop" ? "Stop drawing" : b.disabled ? "The drawing matches the settings" : `Draw the map with these settings (${MAC ? "⌘↩" : "Ctrl+Enter"})`
   s.className = bad ? "bad" : ""
   const since = busy.sheet && Math.round((Date.now() - busy.sheet.since) / 1000)
   s.textContent = bad ? `This could not be drawn.\n${bad}`
@@ -306,7 +307,7 @@ function nameCity() {
   }
 }
 let sessionTimer
-/** The Mac app calls this before it quits. */
+/** The app calls this before it quits. */
 const saveNow = () => post("/api/session", { cfg, source, spot, lens, clean: last === baseline })
 /** One undo step: the settings and the preset they came from. */
 const step = () => ({ last, source, baseline })
@@ -1053,6 +1054,7 @@ $("#delete").onclick = () => {
   } }, "Delete preset")))
 }
 $("#undo").onclick = () => travel(undo, redo)
+if (!MAC) { $("#undo").title = "Undo (Ctrl+Z)"; $("#redo").title = "Redo (Ctrl+Shift+Z)" }
 $("#redo").onclick = () => travel(redo, undo)
 addEventListener("keydown", (e) => {
   if (!(e.metaKey || e.ctrlKey) || $("#dlg").open) return
