@@ -1,0 +1,31 @@
+name: Publish the Windows app
+# Run by hand, with the number of a "Windows app" run that passed: puts that very .exe on a release.
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Number of the tested run
+        required: true
+      release:
+        description: Release to add it to
+        required: true
+        default: v1.0-beta
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN: ${{ inputs.run }}
+      RELEASE: ${{ inputs.release }}
+    steps:
+      - run: |
+          test "$(gh run view "$RUN" --json conclusion,workflowName --jq '.workflowName + " " + .conclusion')" = "Windows app success"
+          gh run download "$RUN" --name Map-Studio-windows --dir app
+          mv "app/Map Studio.exe" Map-Studio-Windows.exe
+          sha256sum Map-Studio-Windows.exe
+          gh release upload "$RELEASE" Map-Studio-Windows.exe --clobber
