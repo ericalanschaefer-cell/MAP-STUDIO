@@ -6,7 +6,7 @@ out="${1:-$src}"; shift || true
 work="$(mktemp -d)"; trap 'rm -rf "$work"' EXIT
 app="$work/Map Studio.app"; res="$app/Contents/Resources"
 mkdir -p "$app/Contents/MacOS" "$res/studio/lib"
-cp "$src"/{server.py,build.py,landmarks.py,streetnames.py,svgpdf.py,template.js,default.json,styles.json,swatches.json,index.html,app.js,app.css} "$res/studio/"
+cp "$src"/{server.py,build.py,landmarks.py,streetnames.py,svgpdf.py,system.py,template.js,default.json,styles.json,swatches.json,index.html,app.js,app.css} "$res/studio/"
 # The renderer, with its licence.
 pkg="$(/usr/bin/python3 -c 'import drawland,os;print(os.path.dirname(drawland.__file__))')"
 cp -R "$pkg" "$res/studio/lib/drawland"; rm -rf "$res/studio/lib/drawland/__pycache__"
