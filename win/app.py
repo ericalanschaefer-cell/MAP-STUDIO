@@ -41,6 +41,8 @@ def main():
         say("Map Studio needs Microsoft's free WebView2 Runtime. Its download page opens next: install the Evergreen version, then open Map Studio again.")
         webbrowser.open("https://developer.microsoft.com/microsoft-edge/webview2/")
         return
+    if os.environ.get("MAP_STUDIO_DEBUG_PORT"):  # for win/test.py
+        webview.settings["REMOTE_DEBUGGING_PORT"] = int(os.environ["MAP_STUDIO_DEBUG_PORT"])
     import server
     port = server.open_port()
 

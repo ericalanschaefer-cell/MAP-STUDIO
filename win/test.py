@@ -56,7 +56,26 @@ def windows(exe, shots):
     # A folder name with accents and a space, as people have.
     home = Path(tempfile.mkdtemp()) / "Jérôme Müller"
     home.mkdir()
-    env = {**os.environ, "MAP_STUDIO_DATA": str(home / "data"), "MAP_STUDIO_EXPORTS": str(home / "maps"), "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS": "--remote-debugging-port=9222"}
+    env = {**os.environ, "MAP_STUDIO_DATA": str(home / "data"), "MAP_STUDIO_EXPORTS": str(home / "maps"), "MAP_STUDIO_DEBUG_PORT": "9222"}
+
+    def message():
+        """The text of an error box from the app, if one is up. It has the same title as the window."""
+        box, said = user.FindWindowW("#32770", "Map Studio"), []
+        if box:
+            def each(child, _):
+                buf = ctypes.create_unicode_buffer(2000)
+                user.GetWindowTextW(child, buf, 2000)
+                said.append(buf.value)
+                return True
+            user.EnumChildWindows(box, ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)(each), 0)
+        return " | ".join(t for t in said if t)
+
+    def report():
+        """What a person could see and the system knows, when something is stuck."""
+        picture("stuck.png")
+        print("message box:", message() or "none")
+        show = "Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'Map Studio|msedgewebview2' } | ForEach-Object { $_.ProcessId.ToString() + ' ' + $_.Name + ' ' + $_.CommandLine }; Get-NetTCPConnection -State Listen | Where-Object { $_.LocalAddress -eq '127.0.0.1' } | ForEach-Object { 'listening ' + $_.LocalPort + ' by ' + $_.OwningProcess }"
+        print(subprocess.run(["powershell", "-NoProfile", "-Command", show], capture_output=True, text=True).stdout[-6000:], flush=True)
 
     def running():
         return subprocess.run(["tasklist", "/FI", "IMAGENAME eq Map Studio.exe", "/FO", "CSV", "/NH"], capture_output=True, text=True).stdout.count("Map Studio.exe")
@@ -66,8 +85,10 @@ def windows(exe, shots):
         while time.time() < end:
             if test():
                 return check(what, True)
+            if message():
+                break
             time.sleep(0.25)
-        picture("stuck.png")
+        report()
         check(what, False)
 
     def picture(name):
@@ -88,8 +109,8 @@ def windows(exe, shots):
                 try:
                     browser = p.chromium.connect_over_cdp("http://127.0.0.1:9222")
                 except Exception:
-                    if time.time() - began > 120:
-                        picture("stuck.png")
+                    if message() or time.time() - began > 45:
+                        report()
                         raise
                     time.sleep(0.5)
             until("shows the page", lambda: any("127.0.0.1" in g.url for g in browser.contexts[0].pages), 60)
@@ -97,8 +118,10 @@ def windows(exe, shots):
             if turn == "first":
                 try:
                     drive(page, home / "maps", shots)
-                finally:
                     picture("window.png")
+                except BaseException:
+                    report()
+                    raise
                 again = subprocess.run([exe], env=env, timeout=60)
                 check("a second copy steps aside", again.returncode == 0)
             else:
