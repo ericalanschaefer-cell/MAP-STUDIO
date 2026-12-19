@@ -12,6 +12,18 @@ def check(what, ok, more=""):
         raise SystemExit(1)
 
 
+def find_page(browser, secs=60):
+    """The app's page, once it has loaded. Waiting through Playwright matters: it only learns of changes while it is called."""
+    end = time.time() + secs
+    while time.time() < end:
+        pages = [g for c in browser.contexts for g in c.pages]
+        for g in pages:
+            if "127.0.0.1" in g.url:
+                return g
+        pages[0].wait_for_timeout(200) if pages else time.sleep(0.2)
+    print("pages:", [g.url for c in browser.contexts for g in c.pages])
+
+
 def drive(page, exports, shots):
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
@@ -113,8 +125,10 @@ def windows(exe, shots):
                         report()
                         raise
                     time.sleep(0.5)
-            until("shows the page", lambda: any("127.0.0.1" in g.url for g in browser.contexts[0].pages), 60)
-            page = next(g for g in browser.contexts[0].pages if "127.0.0.1" in g.url)
+            page = find_page(browser)
+            if not page:
+                report()
+            check("shows the page", bool(page))
             if turn == "first":
                 try:
                     drive(page, home / "maps", shots)
