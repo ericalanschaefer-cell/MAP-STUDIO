@@ -1,5 +1,5 @@
 """Drives the finished Map Studio.exe the way a person would, and fails loudly. Usage: python win/test.py <exe> <folder for results>"""
-import ctypes, json, os, subprocess, sys, tempfile, time
+import ctypes, json, os, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -12,16 +12,24 @@ def check(what, ok, more=""):
         raise SystemExit(1)
 
 
-def find_page(browser, secs=60):
-    """The app's page, once it has loaded. Waiting through Playwright matters: it only learns of changes while it is called."""
+def targets(port=9222):
+    """The pages the app's browser engine says it has."""
+    try:
+        return [t for t in json.load(urllib.request.urlopen("http://127.0.0.1:%d/json" % port, timeout=5)) if "127.0.0.1" in t["url"]]
+    except (OSError, ValueError):
+        return []
+
+
+def find_page(p, port=9222, secs=20):
+    """Connect to the app's page. Only once it exists: a connection made earlier is not told about it."""
     end = time.time() + secs
     while time.time() < end:
-        pages = [g for c in browser.contexts for g in c.pages]
-        for g in pages:
-            if "127.0.0.1" in g.url:
-                return g
-        pages[0].wait_for_timeout(200) if pages else time.sleep(0.2)
-    print("pages:", [g.url for c in browser.contexts for g in c.pages])
+        browser = p.chromium.connect_over_cdp("http://127.0.0.1:%d" % port)
+        pages = [g for c in browser.contexts for g in c.pages if "127.0.0.1" in g.url]
+        if pages:
+            return pages[0]
+        browser.close()
+        time.sleep(0.5)
 
 
 def drive(page, exports, shots):
@@ -86,6 +94,10 @@ def windows(exe, shots):
         """What a person could see and the system knows, when something is stuck."""
         picture("stuck.png")
         print("message box:", message() or "none")
+        try:
+            print("debug targets:", urllib.request.urlopen("http://127.0.0.1:9222/json", timeout=5).read().decode()[:1500])
+        except OSError as e:
+            print("debug targets:", e)
         show = "Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'Map Studio|msedgewebview2' } | ForEach-Object { $_.ProcessId.ToString() + ' ' + $_.Name + ' ' + $_.CommandLine }; Get-NetTCPConnection -State Listen | Where-Object { $_.LocalAddress -eq '127.0.0.1' } | ForEach-Object { 'listening ' + $_.LocalPort + ' by ' + $_.OwningProcess }"
         print(subprocess.run(["powershell", "-NoProfile", "-Command", show], capture_output=True, text=True).stdout[-6000:], flush=True)
 
@@ -116,16 +128,8 @@ def windows(exe, shots):
         until("window opens, %s time" % turn, lambda: user.FindWindowW(None, "Map Studio"), 90)
         print("      after %.1f s" % (time.time() - began))
         with sync_playwright() as p:
-            browser = None
-            while not browser:
-                try:
-                    browser = p.chromium.connect_over_cdp("http://127.0.0.1:9222")
-                except Exception:
-                    if message() or time.time() - began > 45:
-                        report()
-                        raise
-                    time.sleep(0.5)
-            page = find_page(browser)
+            until("loads its page", targets, 60)
+            page = find_page(p)
             if not page:
                 report()
             check("shows the page", bool(page))

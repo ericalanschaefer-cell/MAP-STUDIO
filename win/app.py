@@ -77,7 +77,7 @@ def main():
     small = user.GetSystemMetrics(0) < 1500
     window = webview.create_window(NAME, "http://127.0.0.1:%d/" % port, js_api=page, width=1440, height=900, min_size=(900, 600), maximized=small, text_select=False)
     window.events.closing += closing
-    webview.start(gui="edgechromium")
+    webview.start(gui="edgechromium", private_mode=False, storage_path=str(data / "web"))  # keeps the map library and background tiles for next time
     server.shut()
     os._exit(0)
 
